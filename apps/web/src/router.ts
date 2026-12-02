@@ -32,12 +32,16 @@ import {
   saveScrollPosition,
 } from "./utils/navigation";
 import { ensureDirectEntryFallback } from "./navigation-policy";
+import { games, gamesEnabled } from "./games/catalog";
 
 const recordsParent = { title: "记录", path: "/records" };
 const planParent = { title: "计划", path: "/plan" };
 const accountParent = { title: "我的", path: "/account" };
+const gamesParent = { title: "百宝箱", path: "/games" };
 const collectionPathsWithoutImplicitReturnContext = new Set([
   "/account",
+  "/games",
+  ...games.map((game) => `/games/${game.slug}`),
   "/calendar",
   "/drafts",
   "/plan",
@@ -277,6 +281,27 @@ export const router = createRouter({
       component: BudgetsView,
       meta: { ...childPage("预算设置", accountParent), requiresAuth: true },
     },
+    ...(gamesEnabled
+      ? [
+          {
+            path: gamesParent.path,
+            name: "games",
+            component: () => import("./views/GamesView.vue"),
+            props: { games },
+            meta: {
+              ...childPage(gamesParent.title, accountParent),
+              requiresAuth: true,
+            },
+          },
+          ...games.map((game) => ({
+            path: `/games/${game.slug}`,
+            name: `game-${game.slug}`,
+            component: () => import("./views/GameView.vue"),
+            props: { game },
+            meta: { ...childPage(game.title, gamesParent), requiresAuth: true },
+          })),
+        ]
+      : []),
     {
       path: "/:pathMatch(.*)*",
       name: "not-found",

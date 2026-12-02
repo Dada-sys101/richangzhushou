@@ -7,6 +7,7 @@ import {
   type UserSummary,
 } from "../api/client";
 import { getLastRefreshFailure, refreshSessionOnce } from "../api/session";
+import { clearGameSaves } from "../games/saveStorage";
 import { getLastUserId, hasAnyLocalData, resetUserData } from "../offline/sync";
 
 interface AuthState {
@@ -55,6 +56,7 @@ export const useAuthStore = defineStore("auth", {
       this.clear();
       const resolvedUserId = await userId;
       if (resolvedUserId) {
+        clearGameSaves(resolvedUserId);
         await resetUserData(resolvedUserId);
       }
     },

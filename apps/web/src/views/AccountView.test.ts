@@ -37,6 +37,7 @@ const RouterHost = {
 };
 
 const ACCOUNT_ROUTES = [
+  "/games",
   "/change-password",
   "/sync/conflicts",
   "/transactions",
@@ -194,6 +195,7 @@ describe("AccountView", () => {
     const hrefs = wrapper.findAll("a").map((link) => link.attributes("href"));
 
     expect(hrefs).toContain("/change-password");
+    expect(hrefs).toContain("/games");
     expect(hrefs).toContain("/sync/conflicts");
     expect(hrefs).toContain("/transactions");
     expect(hrefs).toContain("/finance/categories");

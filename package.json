@@ -55,7 +55,10 @@
     "mariadb": "3.4.7",
     "multer": "2.5.0",
     "mysql2": "3.24.3",
-    "undici": "8.12.2"
+    "undici": "8.12.2",
+    "@prisma/config@7.9.1": {
+      "effect": "3.22.5"
+    }
   },
   "allowScripts": {
     "@prisma/engines@7.9.1": true,
