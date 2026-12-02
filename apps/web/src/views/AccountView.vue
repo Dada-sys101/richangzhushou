@@ -10,6 +10,7 @@ import SyncBadge from "../components/SyncBadge.vue";
 import { useUnsavedChanges } from "../composables/useUnsavedChanges";
 import { usePwaLifecycle } from "../composables/usePwaLifecycle";
 import { useAuthStore } from "../stores/auth";
+import { gamesEnabled } from "../games/catalog";
 
 const ACCOUNT_STATUS_LABELS: Record<UserSummary["status"], string> = {
   ACTIVE: "正常",
@@ -232,9 +233,18 @@ async function submit() {
       <div class="account-section-heading">
         <p class="section-label">应用</p>
         <h2 id="app-settings-title">应用</h2>
-        <p>根据当前浏览器环境管理主屏幕安装入口。</p>
+        <p v-if="!gamesEnabled">根据当前浏览器环境管理主屏幕安装入口。</p>
       </div>
       <div class="settings-list">
+        <RouterLink v-if="gamesEnabled" class="settings-row" to="/games">
+          <span class="settings-icon is-purple"
+            ><AppIcon name="gamepad" :size="16"
+          /></span>
+          <span
+            ><strong>百宝箱</strong><small>2048、贪吃蛇等小游戏</small></span
+          >
+          <AppIcon name="chevron-right" :size="16" />
+        </RouterLink>
         <button
           v-if="pwa.canInstall.value"
           class="settings-row settings-button"
